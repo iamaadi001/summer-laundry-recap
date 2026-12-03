@@ -127,9 +127,9 @@ html:not([data-theme=quiz]):not([data-theme=chaos]) .waves{opacity:0}
 .mine .eur{font:italic 700 92px/.95 Montserrat,sans-serif;color:var(--pill);-webkit-text-stroke:1.5px currentColor}
 .ticket h2{font:700 18px/1.25 Montserrat,sans-serif}
 .mine small{display:block;font-size:14.5px;margin:3px 0 12px}
-.code{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 20px/1 Montserrat,sans-serif;letter-spacing:.03em}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;font:700 clamp(14px,4.6vw,20px)/1 Montserrat,sans-serif;letter-spacing:.02em;white-space:nowrap}
 .mine .code{height:74px;border-top:3px dashed var(--bg)}
-.copy{padding:11px 15px;border-radius:999px;background:var(--bg);font:700 14.5px/1 "Open Sans",sans-serif;letter-spacing:0;min-width:104px}
+.copy{padding:11px 15px;border-radius:999px;background:var(--bg);font:700 14.5px/1 "Open Sans",sans-serif;letter-spacing:0;min-width:84px}
 .friend{--cut:-40px;margin-top:13px;animation-delay:.28s}
 .friend p{font-size:15.5px;margin:2px 0 13px}
 .friend .code{margin-bottom:15px}
@@ -303,7 +303,7 @@ function reward(){
     else toast("Press and hold the code to copy it");
   });
   $("#send").onclick = async () => {
-    const text = `My laundry personality is ${TYPES[type].name} 🚩 What's yours? Here's a discount code for Grey L'Acchiappacolore: ${FRIEND_CODE} #SummerLaundryRecap`;
+    const text = `My laundry personality is ${TYPES[type].name} 🚩 What's yours? Here's a discount code for Grey L'Acchiappacolore: ${FRIEND_CODE} #SummerLaundryRecap${location.protocol === "https:" ? " " + location.origin + location.pathname : ""}`;
     if(navigator.share){ try{ await navigator.share({text}); return; }catch(e){ if(e.name === "AbortError") return; } }
     toast(await copy(text) ? "Message copied. Paste it in a chat with your friend." : "Press and hold the code to copy it");
   };
